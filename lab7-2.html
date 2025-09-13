@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var a=10;
+        let b=20;
+        const c=30;
+        console.log("var ",a);
+        console.log("let ",b);
+        console.log("const ",c);
+        function vartovar(){
+            var a=40;
+            console.log("vartovar ",a);
+        }
+        function vartolet(){
+            let a=50;
+            console.log("vartolet ",a);
+        }
+        function vartoconst(){
+            const a=60;
+            console.log("vartoconst ",a);
+        }
+        function lettovar(){
+            var b=40;
+            console.log("lettovar ",a);
+        }
+        function lettolet(){
+            let b=50;
+            console.log("lettolet ",a);
+        }
+        function lettoconst(){
+            const b=60;
+            console.log("lettoconst ",a);
+        }
+        function consttovar(){
+            var c=40;
+            console.log("consttovar ",a);
+        }
+        function consttolet(){
+            let c=50;
+            console.log("consttolet ",a);
+        }
+        function consttoconst(){
+            const c=60;
+            console.log("consttoconst ",a);
+        }
+        vartovar();
+        vartolet();
+        vartoconst();
+        lettovar();
+        lettolet();
+        lettoconst();
+        consttovar();
+        consttolet();
+        consttoconst(); 
+        console.log("var ",a);
+        console.log("let ",b);
+        console.log("const ",c); 
+    </script>
+</body>
+</html>

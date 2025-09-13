@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Change Element Properties Demo</title>
+  <style>
+    *{
+        background-color: palevioletred;
+    }
+    #box {
+      width: 150px;
+      height: 150px;
+      background-color: lightblue;
+      border: 2px solid navy;
+      text-align: center;
+      line-height: 150px;
+      font-family: sans-serif;
+      margin-bottom: 50px;
+    }
+    button{
+        font-size: larger;
+        background-color: rosybrown;
+        width:200px;
+        border:solid 2px purple;
+        border-radius: 20px;
+        padding:10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">Hello!</div>
+
+  <button onclick="changeColor()">Change Color</button>
+  <button onclick="grow()">Increase Size</button>
+  <button onclick="roundCorners()">Round Corners</button>
+  <button onclick="toggleBorder()">Toggle Border</button>
+
+  <script>
+    const box = document.getElementById('box');
+
+    function changeColor() {
+        a= Math.floor(Math.random()*256);
+        b= Math.floor(Math.random()*256);
+        c= Math.floor(Math.random()*256);
+        box.style.backgroundColor=("rgb("+a+","+b+","+c+")");
+    }
+
+    function grow() {
+      // Read current width, convert to number, increase, and apply
+      const currentWidth = parseInt(box.style.width) || box.offsetWidth;
+      box.style.width = (currentWidth + 50) + 'px';
+      box.style.height = (currentWidth + 50) + 'px';
+      box.style.lineHeight = (currentWidth + 50) + 'px'; 
+    }
+
+    function roundCorners() {
+      // Toggle border radius using camelCase property
+      if (box.style.borderRadius === '20px') {
+        box.style.borderRadius = '0';
+      } else {
+        box.style.borderRadius = '50px';
+      }
+    }
+
+    function toggleBorder() {
+      // Toggle border on/off
+      if (box.style.borderWidth === '0px') {
+        box.style.border = '5px dashed gold';
+      } else {
+        box.style.borderWidth = '0';
+      }
+    }
+  </script>
+</body>
+</html>

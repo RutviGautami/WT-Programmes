@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        background-color: palevioletred;
+    }
+    div{
+        text-align: center;
+        padding: 20px;
+    }
+    button{
+        font-size: larger;
+        background-color: rosybrown;
+        width:200px;
+        border:solid 2px purple;
+        border-radius: 20px;
+        padding:10px;
+    }
+</style>
+<body>
+    <div>
+        <div>
+            <button onclick="clicked(event)">onclick</button>
+        </div>
+        <div>
+            <button ondblclick="clicked(event)">ondblclick</button>
+        </div>
+        <div>
+            <button onmouseup="clicked(event)">onmouseup</button>
+        </div>
+        <div>
+            <button onmousedown="clicked(event)">onmousedown</button>
+        </div>
+        <div>
+            <button onmouseup="clicked(event)">onmouseup</button>
+        </div>
+        <div>
+            <button onmouseenter="clicked(event)">onmouseenter</button>
+        </div>
+        <div>
+            <button onmouseleave="clicked(event)">onmouseleave</button>
+        </div>
+        <div>
+            <button onmouseover="clicked(event)">onmouseover</button>
+        </div>
+        </div>
+    <script>
+        function clicked(e){
+            console.log(e.type);
+        }
+    </script>
+</body>
+</html>
