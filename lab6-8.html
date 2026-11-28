@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6.8 - Mouse Events & Background Controls</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+      transition: background-color 0.25s ease;
+    }
+    #mainHeading {
+      color: black;
+      display: inline-block;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    button {
+      padding: 10px 18px;
+      margin: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #333;
+    }
+    #timeOutput {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="mainHeading">Hover Over This Heading</h1>
+  <div>
+    <button id="findtime">findtime</button>
+    <button id="redBtn">red</button>
+    <button id="greenBtn">green</button>
+  </div>
+  <p id="timeOutput"></p>
+
+  <script>
+    const heading = document.getElementById('mainHeading');
+    const findtimeBtn = document.getElementById('findtime');
+    const redBtn = document.getElementById('redBtn');
+    const greenBtn = document.getElementById('greenBtn');
+    const timeOutput = document.getElementById('timeOutput');
+
+    heading.addEventListener('mouseover', () => {
+      heading.style.color = 'yellow';
+    });
+
+    heading.addEventListener('mouseout', () => {
+      heading.style.color = 'black';
+    });
+
+    findtimeBtn.addEventListener('click', () => {
+      const now = new Date();
+      timeOutput.textContent = `Current Date & Time: ${now.toLocaleString()}`;
+    });
+
+    redBtn.addEventListener('click', () => {
+      document.body.style.backgroundColor = 'red';
+    });
+
+    greenBtn.addEventListener('click', () => {
+      document.body.style.backgroundColor = 'green';
+    });
+  </script>
+</body>
+</html>

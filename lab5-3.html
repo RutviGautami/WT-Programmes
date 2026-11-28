@@ -1,109 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 5.3 - Scientific Graphical Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .calculator {
+      background: #23272f;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+      width: 390px;
+    }
+    .display {
+      width: 100%;
+      height: 64px;
+      background: #14171c;
+      color: #4ef2b0;
+      border: 1px solid #343a46;
+      border-radius: 10px;
+      text-align: right;
+      font-size: 24px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-family: monospace;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .calc-btn {
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .calc-btn:active { transform: scale(0.95); }
+    .btn-num { background: #343a46; color: #fff; }
+    .btn-op { background: #4a5568; color: #ffd166; }
+    .btn-sci { background: #2b3a55; color: #7bdff2; }
+    .btn-clear { background: #e63946; color: #fff; }
+    .btn-eq { background: #06d6a0; color: #111; grid-column: span 2; }
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+  </style>
 </head>
-<style>
-    .bg{
-        background-color: palevioletred;
-        margin:10px;
-        width:300px;
-        border-radius: 20px;
-    }
-    input{
-        background-color: aliceblue;
-        width:50px;
-        height:50px;
-        border-radius: 20px;
-    }
-    .row{
-        margin:20px 0;
-    }
-</style>
 <body>
-    <div class="bg">
-        <div class="row">
-            <div class="col"> <input type="text" id="p" style="width:280px;margin-top:2px;"> </div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick="p.value= ''" value="AC"></div>
-            <div class="col"> <input type="button" onclick="p.value= ''" value="C"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '%'" value="%"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '/'" value="/"></div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick="p.value+= '7'" value="7"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '8'" value="8"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '9'" value="9"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '*'" value="*"></div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick="p.value+= '4'" value="4"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '5'" value="5"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '6'" value="6"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '-'" value="-"></div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick="p.value+= '1'" value="1"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '2'" value="2"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '3'" value="3"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '+'" value="+"></div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick="p.value+= '00'" value="00"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '0'" value="0"></div>
-            <div class="col"> <input type="button" onclick="p.value+= '.'" value="."></div>
-            <div class="col"> <input type="button" onclick='back()' value="Back"></div>
-        </div>
-        <div class="row">
-            <div class="col"> <input type="button" onclick='equalTo()' value="="></div>
-        </div>
+  <div class="calculator">
+    <div class="mode-bar">
+      <span>Scientific Calculator</span>
+      <label><input type="checkbox" id="degMode" checked> DEG</label>
     </div>
-    <script>
-        function equalTo(){
-            let ans=document.getElementById("p");
-            let b=ans.value;
-            for(i=0;i<b.length;i++){
-                if(b[i]=='+'){
-                    let c=b.split('+');
-                    let m=parseFloat(c[0]);
-                    let n=parseFloat(c[1]);
-                    ans.value=m+n;
-                }
-                if(b[i]=='-'){
-                    let c=b.split('-');
-                    let m=parseFloat(c[0]);
-                    let n=parseFloat(c[1]);
-                    ans.value=m-n;
-                }
-                if(b[i]=='*'){
-                    let c=b.split('*');
-                    let m=parseFloat(c[0]);
-                    let n=parseFloat(c[1]);
-                    ans.value=m*n;
-                }
-                if(b[i]=='/'){
-                    let c=b.split('/');
-                    let m=parseFloat(c[0]);
-                    let n=parseFloat(c[1]);
-                    ans.value=m/n;
-                }
-                if(b[i]=='%'){
-                    let c=b.split('%');
-                    let m=parseFloat(c[0]);
-                    let n=parseFloat(c[1]);
-                    ans.value=m%n;
-                }
-            }
+    <input type="text" id="display" class="display" placeholder="0" readonly>
+    <div class="btn-grid">
+      <button class="calc-btn btn-sci" onclick="applyFunc('sin')">sin</button>
+      <button class="calc-btn btn-sci" onclick="applyFunc('cos')">cos</button>
+      <button class="calc-btn btn-sci" onclick="applyFunc('tan')">tan</button>
+      <button class="calc-btn btn-clear" onclick="clearAll()">AC</button>
+      <button class="calc-btn btn-clear" onclick="backspace()">DEL</button>
+
+      <button class="calc-btn btn-sci" onclick="applyFunc('log')">log</button>
+      <button class="calc-btn btn-sci" onclick="applyFunc('ln')">ln</button>
+      <button class="calc-btn btn-sci" onclick="applyFunc('sqrt')">√x</button>
+      <button class="calc-btn btn-sci" onclick="applyFunc('sq')">x²</button>
+      <button class="calc-btn btn-op" onclick="appendVal('**')">x^y</button>
+
+      <button class="calc-btn btn-sci" onclick="applyFunc('fact')">n!</button>
+      <button class="calc-btn btn-sci" onclick="appendVal('(')">(</button>
+      <button class="calc-btn btn-sci" onclick="appendVal(')')">)</button>
+      <button class="calc-btn btn-op" onclick="appendVal('%')">%</button>
+      <button class="calc-btn btn-op" onclick="appendVal('/')">/</button>
+
+      <button class="calc-btn btn-sci" onclick="appendVal(Math.PI.toFixed(6))">π</button>
+      <button class="calc-btn btn-num" onclick="appendVal('7')">7</button>
+      <button class="calc-btn btn-num" onclick="appendVal('8')">8</button>
+      <button class="calc-btn btn-num" onclick="appendVal('9')">9</button>
+      <button class="calc-btn btn-op" onclick="appendVal('*')">*</button>
+
+      <button class="calc-btn btn-sci" onclick="appendVal(Math.E.toFixed(6))">e</button>
+      <button class="calc-btn btn-num" onclick="appendVal('4')">4</button>
+      <button class="calc-btn btn-num" onclick="appendVal('5')">5</button>
+      <button class="calc-btn btn-num" onclick="appendVal('6')">6</button>
+      <button class="calc-btn btn-op" onclick="appendVal('-')">-</button>
+
+      <button class="calc-btn btn-sci" onclick="applyFunc('inv')">1/x</button>
+      <button class="calc-btn btn-num" onclick="appendVal('1')">1</button>
+      <button class="calc-btn btn-num" onclick="appendVal('2')">2</button>
+      <button class="calc-btn btn-num" onclick="appendVal('3')">3</button>
+      <button class="calc-btn btn-op" onclick="appendVal('+')">+</button>
+
+      <button class="calc-btn btn-sci" onclick="toggleSign()">+/-</button>
+      <button class="calc-btn btn-num" onclick="appendVal('0')">0</button>
+      <button class="calc-btn btn-num" onclick="appendVal('.')">.</button>
+      <button class="calc-btn btn-eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const degMode = document.getElementById('degMode');
+
+    function appendVal(val) {
+      if (display.value === 'Error' || display.value === 'NaN') display.value = '';
+      display.value += val;
+    }
+
+    function clearAll() {
+      display.value = '';
+    }
+
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function toggleSign() {
+      if (!display.value) return;
+      if (display.value.startsWith('-')) {
+        display.value = display.value.slice(1);
+      } else {
+        display.value = '-' + display.value;
+      }
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n)) return NaN;
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    function evalCurrent() {
+      if (!display.value) return 0;
+      return Function('"use strict"; return (' + display.value + ')')();
+    }
+
+    function applyFunc(fn) {
+      try {
+        const val = Number(evalCurrent());
+        const angle = degMode.checked ? (val * Math.PI) / 180 : val;
+        let res;
+        switch (fn) {
+          case 'sin': res = Math.sin(angle); break;
+          case 'cos': res = Math.cos(angle); break;
+          case 'tan': res = Math.tan(angle); break;
+          case 'log': res = Math.log10(val); break;
+          case 'ln': res = Math.log(val); break;
+          case 'sqrt': res = Math.sqrt(val); break;
+          case 'sq': res = val * val; break;
+          case 'inv': res = 1 / val; break;
+          case 'fact': res = factorial(val); break;
         }
-        function back(){
-            let ans=document.getElementById("p");
-            let b=ans.value;
-            ans.value=b.substring(0,b.length-1);
-        }
-    </script>
+        display.value = Number.isFinite(res) ? parseFloat(res.toFixed(10)).toString() : 'Error';
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    function calculate() {
+      try {
+        const res = evalCurrent();
+        display.value = Number.isFinite(res) ? parseFloat(Number(res).toFixed(10)).toString() : 'Error';
+      } catch {
+        display.value = 'Error';
+      }
+    }
+  </script>
 </body>
 </html>

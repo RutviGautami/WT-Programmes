@@ -2,106 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Login Page</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6.6 - Student Registration Form Validation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .login-box {
+    body { background: #eef2ff; padding: 30px 15px; }
+    .card-box {
+      max-width: 600px;
+      margin: 0 auto;
       background: #fff;
-      padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      width: 500px;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
     }
-
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    input[type="text"],
-    input[type="password"] ,
-    input[type="date"]{
-      width: 100%;
-      padding: 10px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #5cb85c;
-      border: none;
-      color: white;
-      border-radius: 5px;
-      font-size: 16px;
-    }
-
-    .error {
-      color: red;
-      text-align: center;
-      margin-top: 10px;
-    }
+    .err { color: #dc3545; font-size: 0.85rem; }
   </style>
 </head>
 <body>
-
-  <div class="login-box">
-    <h2>Login</h2>
-    <input type="text" id="username" placeholder="Username" required>
-    <input type="number" required>
-    <input type="password" id="password" placeholder="setPassword" required>
-    <input type="password" id="confirmpassword" placeholder="confirm Password" required>
-    <input type="date" id="date" required>
-    <button onclick="login()">register</button>
-    <p id="error-msg" class="text-danger"></p>
+  <div class="card-box">
+    <h3 class="text-center mb-4">Student Registration Form</h3>
+    <form id="studentForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Student Full Name</label>
+        <input type="text" id="fullName" class="form-control" placeholder="Enter full name">
+        <div class="err" id="nameErr"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Enrollment Number (11 digits)</label>
+        <input type="text" id="rollNo" class="form-control" placeholder="e.g. 23010101001" maxlength="11">
+        <div class="err" id="rollErr"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="email" class="form-control" placeholder="student@university.edu">
+        <div class="err" id="emailErr"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mobile Number (10 digits)</label>
+        <input type="text" id="mobile" class="form-control" placeholder="10-digit mobile number" maxlength="10">
+        <div class="err" id="mobileErr"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Semester</label>
+        <select id="semester" class="form-select">
+          <option value="">-- Select Semester --</option>
+          <option value="1">Sem 1</option>
+          <option value="2">Sem 2</option>
+          <option value="3">Sem 3</option>
+          <option value="4">Sem 4</option>
+          <option value="5">Sem 5</option>
+          <option value="6">Sem 6</option>
+        </select>
+        <div class="err" id="semErr"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label d-block">Gender</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" value="Male" id="gMale">
+          <label class="form-check-label" for="gMale">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" value="Female" id="gFemale">
+          <label class="form-check-label" for="gFemale">Female</label>
+        </div>
+        <div class="err" id="genderErr"></div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Register Student</button>
+    </form>
+    <div id="statusMsg" class="alert mt-3 d-none"></div>
   </div>
 
   <script>
-      const username = document.getElementById("username");
-      const password = document.getElementById("password");
-      const cpassword = document.getElementById("confirmpassword");
-      const errorMsg = document.getElementById("error-msg");
-      const bdate = document.getElementById("date");
-      const today = new Date();
-      
-      function login() {
-        let usercheck=RegExp(".{8,}");
-        let passcheck=RegExp("(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@.#$!%*?&]).{8,12}");
-        let age = today.getFullYear() - dob.getFullYear();
-        const monthDiff = today.getMonth() - dob.getMonth();
-        const dayDiff = today.getDate() - dob.getDate();
+    document.getElementById('studentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let isValid = true;
 
-        if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-          age--;
-        }
+      const fullName = document.getElementById('fullName').value.trim();
+      const rollNo = document.getElementById('rollNo').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const semester = document.getElementById('semester').value;
+      const gender = document.querySelector('input[name="gender"]:checked');
 
-        if(usercheck.test(username.value) && passcheck.test(password.value)&&(age>=18)){
-          if(cpassword.value==password.value){
-            alert("Login successful!");
-          }
-          else {
-            errorMsg.innerHTML = "password not matched";
-          } 
-        }
-        else {
-          errorMsg.innerHTML = "Invalid username or password";
-        }
+      document.getElementById('nameErr').textContent = /^[A-Za-z\s]{3,}$/.test(fullName)
+        ? '' : (isValid = false, 'Enter a valid full name (at least 3 letters).');
+
+      document.getElementById('rollErr').textContent = /^\d{11}$/.test(rollNo)
+        ? '' : (isValid = false, 'Enrollment number must be 11 digits.');
+
+      document.getElementById('emailErr').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ? '' : (isValid = false, 'Enter a valid email address.');
+
+      document.getElementById('mobileErr').textContent = /^[6-9]\d{9}$/.test(mobile)
+        ? '' : (isValid = false, 'Enter a valid 10-digit Indian mobile number.');
+
+      document.getElementById('semErr').textContent = semester
+        ? '' : (isValid = false, 'Please select a semester.');
+
+      document.getElementById('genderErr').textContent = gender
+        ? '' : (isValid = false, 'Please select gender.');
+
+      const statusMsg = document.getElementById('statusMsg');
+      statusMsg.classList.remove('d-none', 'alert-success', 'alert-danger');
+      if (isValid) {
+        statusMsg.classList.add('alert-success');
+        statusMsg.textContent = `Student ${fullName} (${rollNo}) registered successfully!`;
+      } else {
+        statusMsg.classList.add('alert-danger');
+        statusMsg.textContent = 'Please correct the errors before submitting.';
       }
-      function change(e){
-        console
-      }
+    });
   </script>
-
 </body>
 </html>

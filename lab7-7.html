@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Lab 7.7 - Arrow Functions</title>
 </head>
 <body>
+    <h2>Arrow Functions Demo</h2>
+    <p id="output"></p>
     <script>
-        function greet(name) {
-        return `Hello, ${name}!`;
+        function greetRegular(name) {
+            return `Hello, ${name}!`;
         }
 
-        const greet = (name) => `Hello, ${name}!`;
+        const greetArrow = (name) => `Hello, ${name}!`;
+        const add = (a, b) => a + b;
 
-        console.log(greet('Rutvi'));
+        const msg = `${greetRegular('Rutvi')} | ${greetArrow('Rutvi')} | 5 + 3 = ${add(5, 3)}`;
+        console.log(msg);
+        document.getElementById('output').textContent = msg;
     </script>
 </body>
 </html>

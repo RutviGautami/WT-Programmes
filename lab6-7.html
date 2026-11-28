@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 6.7 - CRUD Operation on Array</title>
+    <style>
+        body {
+            background-color: pink;
+            color: black;
+            font-family: Arial, sans-serif;
+            padding: 24px;
+        }
+        table {
+            width: 340px;
+            margin-top: 16px;
+            border-collapse: collapse;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #000000;
+            padding: 8px;
+            text-align: left;
+        }
+        button {
+            margin: 0 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+        input {
+            padding: 6px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>CRUD Operation on Array</h2>
+    <input type="text" id="nameInput" placeholder="Enter name">
+    <button id="addBtn" onclick="add()">ADD</button>
+
+    <div id="tablecontent"></div>
+
+    <script>
+        let names = ["person1", "person2", "person3", "person4", "person5", "person6", "person7"];
+        let editIndex = null;
+
+        const input = document.getElementById('nameInput');
+        const addBtn = document.getElementById('addBtn');
+        const tableDiv = document.getElementById('tablecontent');
+
+        function add() {
+            const val = input.value.trim();
+            addBtn.innerHTML = "ADD";
+            if (!val) return;
+            if (editIndex !== null) {
+                names[editIndex] = val;
+                editIndex = null;
+            } else {
+                names.push(val);
+            }
+            input.value = '';
+            renderTable();
+        }
+
+        function renderTable() {
+            let html = '<table><tr><th>Name</th><th>Actions</th></tr>';
+            names.forEach((n, i) => {
+                html += `<tr>
+                        <td>${n}</td>
+                        <td>
+                            <button onclick="onEdit(${i})">EDIT</button>
+                            <button onclick="onDelete(${i})">DELETE</button>
+                        </td>
+                        </tr>`;
+            });
+            html += '</table>';
+            tableDiv.innerHTML = html;
+        }
+
+        function onEdit(i) {
+            input.value = names[i];
+            editIndex = i;
+            input.focus();
+            addBtn.innerText = "UPDATE";
+        }
+
+        function onDelete(i) {
+            if (confirm('Are you sure?')) {
+                names.splice(i, 1);
+                renderTable();
+            }
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>

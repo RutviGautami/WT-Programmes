@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 6.9 - Keyboard Events & Vowel Detection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+      transition: background-color 0.2s ease;
+    }
+    .panel {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #output {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #vowelMsg {
+      margin-top: 8px;
+      color: #d97706;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>Keyboard Event Listener</h2>
+    <p>Press any key anywhere or inside the box below:</p>
+    <input type="text" id="keyInput" placeholder="Type here...">
+    <div id="output">Key Code: -</div>
+    <div id="vowelMsg"></div>
+  </div>
+
+  <script>
+    const output = document.getElementById('output');
+    const vowelMsg = document.getElementById('vowelMsg');
+    const vowels = ['a', 'e', 'i', 'o', 'u'];
+
+    document.addEventListener('keydown', function (event) {
+      const code = event.keyCode || event.which;
+      output.textContent = `Key Pressed: "${event.key}" | Key Code: ${code}`;
+
+      if (vowels.includes(event.key.toLowerCase())) {
+        vowelMsg.textContent = `Vowel "${event.key.toLowerCase()}" is pressed!`;
+      } else {
+        vowelMsg.textContent = '';
+      }
+    });
+
+    document.addEventListener('keyup', function () {
+      document.body.style.backgroundColor = 'blue';
+    });
+  </script>
+</body>
+</html>
