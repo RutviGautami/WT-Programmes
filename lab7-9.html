@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 7.9 - Snake Game</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      background: #1e293b;
+      border: 3px solid #38bdf8;
+      border-radius: 8px;
+    }
+    .hud {
+      display: flex;
+      gap: 24px;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Snake Game</h2>
+  <div class="hud">
+    <span>Score: <strong id="score">0</strong></span>
+    <span>High Score: <strong id="highScore">0</strong></span>
+  </div>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+  <button onclick="resetGame()">Restart Game</button>
+  <p style="color:#94a3b8;margin-top:8px;">Use Arrow Keys or WASD to move</p>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const grid = 20;
+    const count = canvas.width / grid;
+
+    let snake, dir, nextDir, food, score, highScore = 0, gameOver = false;
+
+    function resetGame() {
+      snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+      dir = { x: 1, y: 0 };
+      nextDir = { x: 1, y: 0 };
+      score = 0;
+      gameOver = false;
+      document.getElementById('score').textContent = score;
+      spawnFood();
+    }
+
+    function spawnFood() {
+      do {
+        food = {
+          x: Math.floor(Math.random() * count),
+          y: Math.floor(Math.random() * count)
+        };
+      } while (snake.some(seg => seg.x === food.x && seg.y === food.y));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      if ((key === 'arrowup' || key === 'w') && dir.y === 0) nextDir = { x: 0, y: -1 };
+      if ((key === 'arrowdown' || key === 's') && dir.y === 0) nextDir = { x: 0, y: 1 };
+      if ((key === 'arrowleft' || key === 'a') && dir.x === 0) nextDir = { x: -1, y: 0 };
+      if ((key === 'arrowright' || key === 'd') && dir.x === 0) nextDir = { x: 1, y: 0 };
+    });
+
+    function update() {
+      if (gameOver) return;
+      dir = nextDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+      if (
+        head.x < 0 || head.x >= count ||
+        head.y < 0 || head.y >= count ||
+        snake.some(seg => seg.x === head.x && seg.y === head.y)
+      ) {
+        gameOver = true;
+        return;
+      }
+
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score++;
+        if (score > highScore) {
+          highScore = score;
+          document.getElementById('highScore').textContent = highScore;
+        }
+        document.getElementById('score').textContent = score;
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Food
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(food.x * grid + 2, food.y * grid + 2, grid - 4, grid - 4);
+
+      // Snake
+      snake.forEach((seg, idx) => {
+        ctx.fillStyle = idx === 0 ? '#4ade80' : '#22c55e';
+        ctx.fillRect(seg.x * grid + 1, seg.y * grid + 1, grid - 2, grid - 2);
+      });
+
+      if (gameOver) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 28px Segoe UI';
+        ctx.textAlign = 'center';
+        ctx.fillText('Game Over!', canvas.width / 2, canvas.height / 2 - 10);
+        ctx.font = '16px Segoe UI';
+        ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
+      }
+    }
+
+    resetGame();
+    setInterval(() => {
+      update();
+      draw();
+    }, 120);
+  </script>
+</body>
+</html>

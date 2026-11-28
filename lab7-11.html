@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 7.11 - Selected Roll Numbers Comma Separated</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      padding: 40px;
+    }
+    .box {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      background: #e0f2fe;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Select Roll Numbers</h2>
+    <div class="list" id="checkboxContainer"></div>
+    <div class="result">
+      Selected Roll Numbers: <span id="selectedOutput">None</span>
+    </div>
+  </div>
+
+  <script>
+    const rollNumbers = ['101', '102', '103', '104', '105', '106', '107', '108'];
+    const container = document.getElementById('checkboxContainer');
+    const output = document.getElementById('selectedOutput');
+
+    rollNumbers.forEach(roll => {
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="checkbox" class="roll-cb" value="${roll}"> Roll No. ${roll}`;
+      container.appendChild(label);
+    });
+
+    container.addEventListener('change', () => {
+      const selected = Array.from(document.querySelectorAll('.roll-cb:checked')).map(cb => cb.value);
+      output.textContent = selected.length ? selected.join(', ') : 'None';
+    });
+  </script>
+</body>
+</html>

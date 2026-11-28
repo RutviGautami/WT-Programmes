@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 7.10 - Mouse Left & Right Click</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f1f5f9;
+      user-select: none;
+    }
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      min-width: 320px;
+    }
+    #msg {
+      margin-top: 16px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #0284c7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Mouse Button Detector</h2>
+    <p>Press Left or Right mouse button anywhere on the page.</p>
+    <div id="msg">Waiting for click...</div>
+  </div>
+
+  <script>
+    const msg = document.getElementById('msg');
+
+    document.addEventListener('mousedown', (e) => {
+      if (e.button === 0) {
+        msg.textContent = 'Left Clicked';
+        msg.style.color = '#16a34a';
+      } else if (e.button === 2) {
+        msg.textContent = 'Right Clicked';
+        msg.style.color = '#dc2626';
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
