@@ -1,0 +1,2 @@
+Welcome to the Home page loaded from home.txt!
+This demonstrates reading text files using Node.js fs and http modules.

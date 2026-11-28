@@ -1,0 +1,16 @@
+{
+  "name": "wt-node-labs-17-18",
+  "version": "1.0.0",
+  "description": "NodeJS Labs 17 and 18 for 2301CS303 Web Technology",
+  "main": "lab17-1-npm.js",
+  "scripts": {
+    "lab17-1": "node lab17-1-npm.js",
+    "lab17-2": "node lab17-2-path.js",
+    "lab17-3": "node lab17-3-fs.js",
+    "lab17-4": "node lab17-4-child-process.js",
+    "lab17-5": "node lab17-5-6-core-modules.js",
+    "lab18-1": "node lab18-1-http-hello.js",
+    "lab18-2": "node lab18-2-http-5pages.js",
+    "lab18-3": "node lab18-3-http-readfiles.js"
+  }
+}

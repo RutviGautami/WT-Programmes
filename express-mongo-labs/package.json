@@ -1,0 +1,25 @@
+{
+  "name": "wt-express-mongo-labs-19-22",
+  "version": "1.0.0",
+  "description": "ExpressJS, MongoDB and Mongoose Labs 19 to 22",
+  "scripts": {
+    "lab19-1": "node lab19-1-hello.js",
+    "lab19-2": "node lab19-2-5pages.js",
+    "lab19-3": "node lab19-3-readfiles.js",
+    "lab20-1": "node lab20-1-middleware.js",
+    "lab20-2": "node lab20-2-static-middleware.js",
+    "lab20-4": "node lab20-4-setup-documents.js",
+    "lab21-2": "node lab21-2-mongoose-functions.js",
+    "lab21-3": "node lab21-3-faculty-db.js",
+    "lab21-4": "node lab21-4-student-db.js",
+    "lab21-5": "node lab21-5-product-db.js",
+    "lab22-1": "node lab22-1-faculty-api.js",
+    "lab22-2": "node lab22-2-student-api.js",
+    "lab22-3": "node lab22-3-product-api.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
